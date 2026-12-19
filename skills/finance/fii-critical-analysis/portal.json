@@ -1,0 +1,114 @@
+{
+  "summary": {
+    "en": "Read-only, rigorously skeptical due diligence on Brazilian FIIs (real estate investment funds): gather the last three monthly manager reports, recent CVM/B3 material facts, and market news, then deliver a seven-section critical report with sourced data, explicit gaps, and no buy/sell advice.",
+    "pt-BR": "Due diligence imparcial e muito crítica de FIIs brasileiros, somente leitura: reúna os 3 últimos relatórios gerenciais mensais, fatos relevantes recentes na CVM/B3 e notícias de mercado; entregue relatório em 7 seções com dados citados, lacunas declaradas e sem recomendação de compra ou venda."
+  },
+  "workflow_stages": [
+    {
+      "id": "stage-1-identify",
+      "title": {
+        "en": "Identify the fund",
+        "pt-BR": "Identificar o fundo"
+      },
+      "description": {
+        "en": "Confirm ticker, CNPJ, segment (brick, paper/CRI, FOF, hybrid, hedge, Fiagro), manager, and administrator before collecting documents.",
+        "pt-BR": "Confirme ticker, CNPJ, segmento (tijolo, papel/CRI, FOF, híbrido, hedge, Fiagro), gestora e administradora antes de coletar documentos."
+      }
+    },
+    {
+      "id": "stage-2-reports",
+      "title": {
+        "en": "Source 1 — Last three manager reports",
+        "pt-BR": "Fonte 1 — 3 últimos relatórios gerenciais"
+      },
+      "description": {
+        "en": "Fetch the three most recent monthly manager reports from the manager site, Fundos.NET (B3/CVM), FII portals, or user files. Read all three for month-over-month trends—never rely on the latest report alone.",
+        "pt-BR": "Obtenha os 3 relatórios gerenciais mensais mais recentes no site da gestora, Fundos.NET (B3/CVM), portais de FIIs ou arquivos do usuário. Leia os 3 para ver evolução mês a mês—nunca use só o último."
+      }
+    },
+    {
+      "id": "stage-3-material-facts",
+      "title": {
+        "en": "Source 2 — Material facts & market filings",
+        "pt-BR": "Fonte 2 — Fatos relevantes e comunicados"
+      },
+      "description": {
+        "en": "Review 6–12 months of material facts on Fundos.NET/CVM: unit offerings (especially below NAV), defaults, renegotiations, lease terminations, asset sales/purchases, leverage, meetings, and manager/admin changes.",
+        "pt-BR": "Revise fatos relevantes dos últimos 6–12 meses no Fundos.NET/CVM: emissões (especialmente abaixo do VP), inadimplências, renegociações, rescisões, compra/venda de ativos, alavancagem, assembleias e mudanças de gestão/administração."
+      }
+    },
+    {
+      "id": "stage-4-market-news",
+      "title": {
+        "en": "Source 3 — Market news & macro context",
+        "pt-BR": "Fonte 3 — Notícias e macro"
+      },
+      "description": {
+        "en": "Search recent coverage of the fund, manager, key tenants or debtors (for CRIs), sector vacancy dynamics, and relevant macro (Selic, yield curve, IPCA).",
+        "pt-BR": "Pesquise cobertura recente do fundo, gestora, principais inquilinos ou devedores (CRIs), dinâmica setorial e macro relevante (Selic, curva de juros, IPCA)."
+      }
+    },
+    {
+      "id": "stage-5-analytical-axes",
+      "title": {
+        "en": "Five critical axes (segment-aware)",
+        "pt-BR": "Cinco eixos críticos (por segmento)"
+      },
+      "description": {
+        "en": "Cross-check all sources on: 3-month trends vs. manager narrative; dividend sustainability (recurring vs. non-recurring); portfolio quality and risk (brick, paper, or FOF); governance, fees, and alignment; and valuation (P/NAV vs. peers and risk-free benchmarks).",
+        "pt-BR": "Confronte as fontes em: tendência de 3 meses vs. discurso da gestora; sustentabilidade do dividendo (recorrente vs. não recorrente); qualidade/risco da carteira (tijolo, papel ou FOF); governança, taxas e alinhamento; e valuation (P/VP vs. pares e NTN-B/CDI)."
+      }
+    },
+    {
+      "id": "stage-6-report",
+      "title": {
+        "en": "Deliver the 7-section report (PT-BR)",
+        "pt-BR": "Entregar relatório em 7 seções (PT-BR)"
+      },
+      "description": {
+        "en": "Output in clear Portuguese: critical verdict; sources list; 3-report comparison table; material facts vs. noise; proven strengths; risks/red flags (main focus); and forward monitoring triggers. Every figure cites source and reference month/date.",
+        "pt-BR": "Produza em português direto: veredito crítico; fontes; tabela comparativa dos 3 RGs; fatos vs. ruído; pontos fortes comprovados; riscos/red flags (foco); e gatilhos a monitorar. Cada número com fonte e competência/data."
+      }
+    }
+  ],
+  "guardrails": [
+    {
+      "text": {
+        "en": "Active skepticism: treat manager reports as commercial narrative; reconcile every claim with numbers.",
+        "pt-BR": "Ceticismo ativo: trate relatórios gerenciais como narrativa comercial; confronte cada afirmação com os números."
+      }
+    },
+    {
+      "text": {
+        "en": "Zero fabricated data—cite source and reference period for every figure; state gaps explicitly if a report or filing is missing.",
+        "pt-BR": "Zero invenção de dados—cite fonte e competência de cada número; declare lacunas se faltar RG ou documento."
+      }
+    },
+    {
+      "text": {
+        "en": "Read-only analysis only: no investment recommendation, no buy/sell/hold orders.",
+        "pt-BR": "Somente análise (leitura): sem recomendação de investimento, sem ordens de compra ou venda."
+      }
+    },
+    {
+      "text": {
+        "en": "Acknowledge real strengths when data-backed, but do not soften structural risks, conflicts, or red flags.",
+        "pt-BR": "Reconheça pontos fortes comprovados, mas não suavize riscos estruturais, conflitos ou red flags."
+      }
+    }
+  ],
+  "examples": [
+    {
+      "prompt": {
+        "en": "Run a critical FII analysis on KNRI11. Use the last three manager reports from Fundos.NET, recent material facts, and market news. Deliver the full 7-section report in Portuguese with sources cited.",
+        "pt-BR": "Faça uma análise crítica do FII KNRI11. Use os 3 últimos relatórios gerenciais no Fundos.NET, fatos relevantes recentes e notícias. Entregue o relatório completo em 7 seções em português, com fontes citadas."
+      }
+    },
+    {
+      "prompt": {
+        "en": "I uploaded the last three RGs for MXRF11 in the chat. Compare month-over-month vacancy, dividend, reserves, and P/NAV; highlight yield sustainability risks and governance red flags—no buy/sell advice.",
+        "pt-BR": "Enviei os 3 últimos RGs do MXRF11 no chat. Compare mês a mês vacância, dividendo, reservas e P/VP; destaque riscos de sustentabilidade do yield e red flags de governança—sem recomendação de compra/venda."
+      }
+    }
+  ]
+}

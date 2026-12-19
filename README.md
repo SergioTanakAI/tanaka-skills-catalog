@@ -19,6 +19,10 @@ Curated, safety-first **Cursor agent skills** with strict validation, bilingual 
 - GitHub Actions CI on pull requests and `main`
 - GitHub Pages deploy on every push to `main`
 
+### Publish the catalog (one-time, repo admin)
+
+Until GitHub Pages is enabled, the deploy workflow will fail with `Get Pages site failed`. Enable **Settings → Pages → Build and deployment → Source: GitHub Actions**, then re-run [Deploy GitHub Pages](https://github.com/SergioTanakAI/tanaka-skills-catalog/actions/workflows/pages.yml). Details: [docs/GITHUB_PAGES.md](docs/GITHUB_PAGES.md).
+
 ## Installation & usage
 
 ### Use a skill in Cursor

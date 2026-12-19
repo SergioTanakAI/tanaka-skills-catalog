@@ -19,6 +19,10 @@ Catálogo **open source** de skills para agentes Cursor, com validação rigoros
 - CI no GitHub Actions em PRs e na branch `main`
 - Deploy automático no GitHub Pages a cada push na `main`
 
+### Publicar o catálogo (uma vez, admin do repositório)
+
+Enquanto o GitHub Pages não estiver habilitado, o workflow de deploy falha com `Get Pages site failed`. Ative **Settings → Pages → Build and deployment → Source: GitHub Actions** e execute novamente o workflow [Deploy GitHub Pages](https://github.com/SergioTanakAI/tanaka-skills-catalog/actions/workflows/pages.yml). Detalhes: [docs/GITHUB_PAGES.md](../GITHUB_PAGES.md).
+
 ## Instalação e uso
 
 ### Usar uma skill no Cursor

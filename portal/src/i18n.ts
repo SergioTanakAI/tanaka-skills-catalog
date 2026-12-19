@@ -62,6 +62,9 @@ export const UI: Record<Locale, Record<string, string>> = {
     tabGuide: "Guide",
     tabRaw: "Raw SKILL.md",
     onThisPage: "On this page",
+    tableSummary: "Summary",
+    tableSlug: "Slug",
+    tableActions: "Actions",
   },
   "pt-BR": {
     brand: "Tanaka Skills",
@@ -124,7 +127,16 @@ export const UI: Record<Locale, Record<string, string>> = {
     tabGuide: "Guia",
     tabRaw: "SKILL.md bruto",
     onThisPage: "Nesta página",
+    tableSummary: "Resumo",
+    tableSlug: "Slug",
+    tableActions: "Ações",
   },
+};
+
+/** Display labels for skill category slugs (sidebar facet & directory). */
+export const CATEGORY_LABELS: Record<string, Record<Locale, string>> = {
+  productivity: { en: "Productivity", "pt-BR": "Produtividade" },
+  integrations: { en: "Integrations", "pt-BR": "Integrações" },
 };
 
 export function t(locale: Locale, key: string): string {
@@ -151,7 +163,9 @@ export function pickLocalized(locale: Locale, value: LocalizedString): string {
   return locale === "pt-BR" ? value["pt-BR"] : value.en;
 }
 
-export function formatCategory(category: string): string {
+export function formatCategory(locale: Locale, category: string): string {
+  const labeled = CATEGORY_LABELS[category]?.[locale];
+  if (labeled) return labeled;
   return category
     .split(/[-_]/)
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))

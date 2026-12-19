@@ -86,7 +86,7 @@ export function FilterRail({
                 className={`facet__btn${activeCategory === cat ? " is-active" : ""}`}
                 onClick={() => onCategoryChange(cat)}
               >
-                <span>{formatCategory(cat)}</span>
+                <span>{formatCategory(locale, cat)}</span>
                 <span className="facet__count mono">
                   {categoryCounts.get(cat) ?? 0}
                 </span>

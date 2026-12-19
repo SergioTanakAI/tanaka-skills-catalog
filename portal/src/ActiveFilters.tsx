@@ -42,7 +42,7 @@ export function ActiveFilters({
         {category !== "all" ? (
           <li>
             <FilterChip
-              label={formatCategory(category)}
+              label={formatCategory(locale, category)}
               onRemove={onClearCategory}
             />
           </li>

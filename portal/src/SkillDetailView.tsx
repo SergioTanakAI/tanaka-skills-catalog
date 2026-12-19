@@ -54,7 +54,7 @@ export function SkillDetailView({
         </button>
         <span aria-hidden>/</span>
         <button type="button" onClick={() => onNavigateCategory(skill.category)}>
-          {formatCategory(skill.category)}
+          {formatCategory(locale, skill.category)}
         </button>
         <span aria-hidden>/</span>
         <span className="breadcrumb__current">{skill.name}</span>
@@ -172,7 +172,7 @@ export function SkillDetailView({
           <h2 className="sidebar__title">{t(locale, "metadata")}</h2>
           <dl className="meta-dl">
             <MetadataRow label={t(locale, "sortCategory")}>
-              {formatCategory(skill.category)}
+              {formatCategory(locale, skill.category)}
             </MetadataRow>
             <MetadataRow label={t(locale, "version")}>
               <span className="mono">v{skill.version}</span>

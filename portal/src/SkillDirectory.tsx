@@ -39,14 +39,14 @@ export function SkillDirectory({
         <thead>
           <tr>
             <th scope="col">{t(locale, "sortName").replace(" A–Z", "")}</th>
-            <th scope="col">Slug</th>
+            <th scope="col">{t(locale, "tableSlug")}</th>
             <th scope="col" className="col-summary">
-              Summary
+              {t(locale, "tableSummary")}
             </th>
             <th scope="col">{t(locale, "sortCategory")}</th>
             <th scope="col">{t(locale, "tags")}</th>
             <th scope="col" className="col-actions">
-              <span className="sr-only">Actions</span>
+              <span className="sr-only">{t(locale, "tableActions")}</span>
             </th>
           </tr>
         </thead>
@@ -86,7 +86,7 @@ function SkillGridItem({
         {pickLocalized(locale, skill.portal.summary)}
       </p>
       <footer className="skill-grid__meta">
-        <span>{formatCategory(skill.category)}</span>
+        <span>{formatCategory(locale, skill.category)}</span>
         <span className="skill-grid__tags mono">
           {skill.tags.slice(0, 5).join(" · ")}
           {skill.tags.length > 5 ? " …" : ""}
@@ -133,7 +133,7 @@ function SkillTableRow({
       <td className="col-summary skill-row__summary">
         {pickLocalized(locale, skill.portal.summary)}
       </td>
-      <td>{formatCategory(skill.category)}</td>
+      <td>{formatCategory(locale, skill.category)}</td>
       <td className="mono skill-row__tags">
         {skill.tags.join(" · ")}
       </td>

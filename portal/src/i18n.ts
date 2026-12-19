@@ -135,6 +135,7 @@ export const UI: Record<Locale, Record<string, string>> = {
 
 /** Display labels for skill category slugs (sidebar facet & directory). */
 export const CATEGORY_LABELS: Record<string, Record<Locale, string>> = {
+  finance: { en: "Finance", "pt-BR": "Finanças" },
   productivity: { en: "Productivity", "pt-BR": "Produtividade" },
   integrations: { en: "Integrations", "pt-BR": "Integrações" },
 };

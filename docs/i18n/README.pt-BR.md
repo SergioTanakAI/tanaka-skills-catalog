@@ -53,6 +53,7 @@ O preview local usa o site gerado (por padrão [http://localhost:4173/tanaka-ski
 
 | Skill | Category | Version | Safety | Platforms | Link |
 | --- | --- | --- | --- | --- | --- |
+| **Grok Bot + Meta Muse via Discord** | `integrations` | 1.0.0 | elevated care | cursor, generic | [SKILL.md](https://github.com/SergioTanakAI/tanaka-skills-catalog/blob/main/skills/integrations/grok-bot-meta-muse-discord/SKILL.md) |
 | **Email Cleanup (Safe Junk Workflow)** | `productivity` | 1.0.0 | guided | cursor, gmail, outlook, generic | [SKILL.md](https://github.com/SergioTanakAI/tanaka-skills-catalog/blob/main/skills/productivity/email-cleanup/SKILL.md) |
 
 <!-- SKILLS_TABLE_END -->

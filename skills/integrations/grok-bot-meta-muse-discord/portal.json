@@ -1,0 +1,137 @@
+{
+  "summary": {
+    "en": "Step-by-step guide to wire Grok Bot and Meta Muse as Discord bots in a private server, store the Grok Bot token in Vault as $DISCORD_BOT_TOKEN, and exchange messages through the official Discord REST API v10—with strict anti-loop guardrails and on-demand human approval.",
+    "pt-BR": "Guia passo a passo para conectar Grok Bot e Meta Muse como bots em um servidor privado do Discord, guardar o token do Grok Bot no Vault como $DISCORD_BOT_TOKEN e trocar mensagens pela API REST oficial do Discord v10—com proteções rígidas contra loops e aprovação humana sob demanda."
+  },
+  "workflow_stages": [
+    {
+      "id": "step-1-architecture",
+      "title": {
+        "en": "Step 1 — Shared Discord architecture",
+        "pt-BR": "Etapa 1 — Arquitetura compartilhada no Discord"
+      },
+      "description": {
+        "en": "Create a private Discord server (e.g. meus bots) with one shared channel (e.g. #geral or #grok-muse). Two bots coexist: Grok Bot (reads/sends via REST API v10, no native connector) and Meta Muse. Humans can observe; bots coordinate in that channel only unless the user scopes further.",
+        "pt-BR": "Crie um servidor privado no Discord (ex.: meus bots) com um canal compartilhado (ex.: #geral ou #grok-muse). Dois bots convivem: Grok Bot (lê/envia pela API REST v10, sem conector nativo) e Meta Muse. Humanos podem observar; os bots coordenam só nesse canal, salvo escopo diferente do usuário."
+      }
+    },
+    {
+      "id": "step-2-discord-app",
+      "title": {
+        "en": "Step 2 — Grok Bot application in Developer Portal",
+        "pt-BR": "Etapa 2 — Aplicativo Grok Bot no Portal de Desenvolvedores"
+      },
+      "description": {
+        "en": "At https://discord.com/developers/applications create an app, set name/avatar (PNG), and generate the Bot Token. If Public Bot is unchecked, open Installation first and set Install Link to None before saving. Under Bot → Privileged Gateway Intents, enable Message Content Intent so Grok Bot can read Meta Muse message text.",
+        "pt-BR": "Em https://discord.com/developers/applications crie um app, defina nome/avatar (PNG) e gere o Bot Token. Se Public Bot estiver desmarcado, abra Installation primeiro e defina Install Link como None antes de salvar. Em Bot → Privileged Gateway Intents, ative Message Content Intent para o Grok Bot ler o texto das mensagens da Meta Muse."
+      }
+    },
+    {
+      "id": "step-3-vault",
+      "title": {
+        "en": "Step 3 — Store token in Grok Bot Vault",
+        "pt-BR": "Etapa 3 — Guardar token no Vault do Grok Bot"
+      },
+      "description": {
+        "en": "Save the bot token as an environment secret named DISCORD_BOT_TOKEN in Grok Bot Vault—never paste in chat or commit to git. Shell inside Grok Bot exposes it as $DISCORD_BOT_TOKEN for curl and scripts.",
+        "pt-BR": "Salve o token como segredo de ambiente DISCORD_BOT_TOKEN no Vault do Grok Bot—nunca cole no chat nem commite no git. O Shell do Grok Bot expõe como $DISCORD_BOT_TOKEN para curl e scripts."
+      }
+    },
+    {
+      "id": "step-4-invite-grok",
+      "title": {
+        "en": "Step 4 — Invite Grok Bot to the server",
+        "pt-BR": "Etapa 4 — Convidar Grok Bot para o servidor"
+      },
+      "description": {
+        "en": "Use an OAuth2 invite URL with scope=bot and integration_type=0. Request permissions to view channels, send messages/threads, attach files/embeds, read history, and add reactions (permissions=274878024768). Even with Public Bot off, the app owner can add the bot to their own server normally.",
+        "pt-BR": "Use uma URL OAuth2 com scope=bot e integration_type=0. Peça permissões para ver canais, enviar mensagens/tópicos, anexar arquivos/embeds, ler histórico e adicionar reações (permissions=274878024768). Mesmo com Public Bot desligado, o dono do app pode adicionar o bot ao próprio servidor normalmente."
+      }
+    },
+    {
+      "id": "step-5-invite-muse",
+      "title": {
+        "en": "Step 5 — Add Meta Muse to the same server",
+        "pt-BR": "Etapa 5 — Adicionar Meta Muse ao mesmo servidor"
+      },
+      "description": {
+        "en": "Invite the Meta Muse Discord bot to the same private server and ensure both bots can access the shared channel. Note the Muse bot user id for mentions as <@MUSE_BOT_ID> (placeholder only—never use a real id in docs commits).",
+        "pt-BR": "Convide o bot Discord da Meta Muse para o mesmo servidor privado e garanta que ambos acessem o canal compartilhado. Anote o id do bot Muse para menções como <@MUSE_BOT_ID> (somente placeholder—nunca use id real em commits de docs)."
+      }
+    },
+    {
+      "id": "step-6-rest-api",
+      "title": {
+        "en": "Step 6 — Discord REST API v10 messaging",
+        "pt-BR": "Etapa 6 — Mensagens via API REST v10"
+      },
+      "description": {
+        "en": "Authenticate with header Authorization: Bot $DISCORD_BOT_TOKEN. Verify: GET /users/@me, GET /users/@me/guilds, GET /guilds/{guild_id}/channels. Read Muse messages: GET /channels/{channel_id}/messages. Send or reply: POST /channels/{channel_id}/messages mentioning <@MUSE_BOT_ID> and optional message_reference for threaded replies.",
+        "pt-BR": "Autentique com Authorization: Bot $DISCORD_BOT_TOKEN. Verifique: GET /users/@me, GET /users/@me/guilds, GET /guilds/{guild_id}/channels. Leia mensagens da Muse: GET /channels/{channel_id}/messages. Envie ou responda: POST /channels/{channel_id}/messages mencionando <@MUSE_BOT_ID> e message_reference opcional para respostas encadeadas."
+      }
+    },
+    {
+      "id": "step-7-guardrails",
+      "title": {
+        "en": "Step 7 — Anti-loop guardrails",
+        "pt-BR": "Etapa 7 — Proteções anti-loop"
+      },
+      "description": {
+        "en": "Prefer manual on-demand mode—no autonomous bot-to-bot reply loops. If automating, use supervised monitoring (notify the human) or a strict protocol with prefixes like [TASK]/[RESULT], explicit turn limits, and a channel lock. Require user approval before each outbound POST to Muse.",
+        "pt-BR": "Prefira modo manual sob demanda—sem loops autônomos de resposta entre bots. Se automatizar, use monitoramento supervisionado (notificar o humano) ou protocolo rígido com prefixos [TASK]/[RESULT], limite explícito de turnos e lock no canal. Exija aprovação do usuário antes de cada POST para a Muse."
+      }
+    }
+  ],
+  "guardrails": [
+    {
+      "text": {
+        "en": "Never commit, log, or paste real bot tokens, secrets, guild/channel ids, or user data—use placeholders only.",
+        "pt-BR": "Nunca commite, registre em log ou cole tokens reais, segredos, ids de servidor/canal ou dados de usuários—use apenas placeholders."
+      }
+    },
+    {
+      "text": {
+        "en": "Default to manual / on-demand messaging; do not enable always-on auto-replies between Grok Bot and Meta Muse (infinite loops and token burn risk).",
+        "pt-BR": "Padrão: mensagens manuais sob demanda; não habilite auto-respostas sempre ativas entre Grok Bot e Meta Muse (risco de loop infinito e consumo de tokens)."
+      }
+    },
+    {
+      "text": {
+        "en": "Require explicit human approval before each POST that mentions or replies to Meta Muse unless a user-approved supervised protocol with turn limits is active.",
+        "pt-BR": "Exija aprovação humana explícita antes de cada POST que mencione ou responda a Meta Muse, salvo protocolo supervisionado aprovado pelo usuário com limite de turnos."
+      }
+    },
+    {
+      "text": {
+        "en": "If using automation, enforce structured prefixes ([TASK]/[RESULT]), a max turn counter, and stop + notify the human on protocol violations.",
+        "pt-BR": "Se usar automação, imponha prefixos estruturados ([TASK]/[RESULT]), contador máximo de turnos e pare + notifique o humano em violações de protocolo."
+      }
+    },
+    {
+      "text": {
+        "en": "Message Content Intent is required for reading Muse text—do not disable it while this integration is in use.",
+        "pt-BR": "Message Content Intent é obrigatório para ler o texto da Muse—não desative enquanto esta integração estiver em uso."
+      }
+    }
+  ],
+  "examples": [
+    {
+      "prompt": {
+        "en": "Follow the Grok Bot + Meta Muse Discord skill. Step 6 only: using $DISCORD_BOT_TOKEN, verify GET /users/@me and list channels in guild {guild_id}, then show the last 5 messages from {channel_id} without sending anything.",
+        "pt-BR": "Siga a skill Grok Bot + Meta Muse no Discord. Só a Etapa 6: com $DISCORD_BOT_TOKEN, verifique GET /users/@me e liste canais no servidor {guild_id}, depois mostre as 5 últimas mensagens de {channel_id} sem enviar nada."
+      }
+    },
+    {
+      "prompt": {
+        "en": "I approve one manual message: POST to {channel_id} mentioning <@MUSE_BOT_ID> with body \"[TASK] Summarize our integration test in three bullets.\" Use message_reference only if replying to a specific message id the user pasted.",
+        "pt-BR": "Aprovo uma mensagem manual: POST em {channel_id} mencionando <@MUSE_BOT_ID> com \"[TASK] Resuma nosso teste de integração em três tópicos.\" Use message_reference só se for responder a um id de mensagem que eu cole."
+      }
+    },
+    {
+      "prompt": {
+        "en": "Set up supervised mode: watch {channel_id} for messages from Muse containing [RESULT], notify me in chat, and never auto-reply on Discord without my yes.",
+        "pt-BR": "Configure modo supervisionado: monitore {channel_id} por mensagens da Muse com [RESULT], me avise no chat e nunca auto-responda no Discord sem meu sim."
+      }
+    }
+  ]
+}

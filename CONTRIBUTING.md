@@ -18,7 +18,7 @@ skills/<category>/<skill-slug>/
 ```
 
 - `slug` must match the directory name (kebab-case).
-- `category` must match the parent directory name.
+- `category` must match the parent directory name (e.g. `productivity`, `integrations`). When you add a **new** category, register display labels in `portal/src/i18n.ts` (`CATEGORY_LABELS`) for English and Portuguese (Brazil) so the portal sidebar and directory show the correct name.
 
 ## Frontmatter schema
 

@@ -1,0 +1,85 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/SergioTanakAI/tanaka-skills-catalog/schemas/portal.schema.json",
+  "title": "PortalMetadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["summary", "workflow_stages", "guardrails", "examples"],
+  "properties": {
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "pt-BR"],
+      "properties": {
+        "en": { "type": "string", "minLength": 20 },
+        "pt-BR": { "type": "string", "minLength": 20 }
+      }
+    },
+    "workflow_stages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "description"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "title": {
+            "type": "object",
+            "required": ["en", "pt-BR"],
+            "properties": {
+              "en": { "type": "string", "minLength": 3 },
+              "pt-BR": { "type": "string", "minLength": 3 }
+            }
+          },
+          "description": {
+            "type": "object",
+            "required": ["en", "pt-BR"],
+            "properties": {
+              "en": { "type": "string", "minLength": 10 },
+              "pt-BR": { "type": "string", "minLength": 10 }
+            }
+          }
+        }
+      }
+    },
+    "guardrails": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text"],
+        "properties": {
+          "text": {
+            "type": "object",
+            "required": ["en", "pt-BR"],
+            "properties": {
+              "en": { "type": "string", "minLength": 5 },
+              "pt-BR": { "type": "string", "minLength": 5 }
+            }
+          }
+        }
+      }
+    },
+    "examples": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["prompt"],
+        "properties": {
+          "prompt": {
+            "type": "object",
+            "required": ["en", "pt-BR"],
+            "properties": {
+              "en": { "type": "string", "minLength": 10 },
+              "pt-BR": { "type": "string", "minLength": 10 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

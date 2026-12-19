@@ -1,0 +1,92 @@
+{
+  "summary": {
+    "en": "A four-stage, approval-gated workflow that audits recurring senders, protects anything financial, legal, medical, or human-important, then—only after you approve each group—unsubscribes safely, adds inbox filters, and moves clutter to Trash (never permanent delete). Works with Gmail and Outlook via MCP or manual steps the agent documents.",
+    "pt-BR": "Um fluxo em quatro etapas, com aprovação explícita, que audita remetentes recorrentes, protege tudo que é financeiro, legal, médico ou humanamente importante e—somente depois da sua aprovação por grupo—cancela inscrições com segurança, cria filtros e move a bagunça para a Lixeira (nunca exclusão permanente). Funciona com Gmail e Outlook via MCP ou passos manuais que o agente documenta."
+  },
+  "workflow_stages": [
+    {
+      "id": "stage-1-audit",
+      "title": {
+        "en": "Stage 1 — Sender audit & protection list",
+        "pt-BR": "Etapa 1 — Auditoria de remetentes e lista de proteção"
+      },
+      "description": {
+        "en": "Scan the inbox for recurring newsletters, promos, and notifications. Group by sender and volume. Build a strict protection list: banking, government, legal, medical, travel, receipts, security/2FA, VIP/work 1:1 threads, and anything uncertain stay untouched.",
+        "pt-BR": "Varre a caixa de entrada em busca de newsletters, promoções e notificações recorrentes. Agrupa por remetente e volume. Monta uma lista rígida de proteção: banco, governo, jurídico, saúde, viagens, recibos, segurança/2FA, VIP/trabalho 1:1 e qualquer coisa duvidosa permanece intocada."
+      }
+    },
+    {
+      "id": "stage-2-review",
+      "title": {
+        "en": "Stage 2 — Grouped review & explicit approval",
+        "pt-BR": "Etapa 2 — Revisão agrupada e aprovação explícita"
+      },
+      "description": {
+        "en": "Present each candidate group with sample subjects, category, estimated volume, and proposed action (unsubscribe, filter, trash). Wait for your explicit yes/no per group or sender before any mutation.",
+        "pt-BR": "Apresenta cada grupo candidato com assuntos de exemplo, categoria, volume estimado e ação proposta (descadastrar, filtrar, lixeira). Aguarda seu sim/não explícito por grupo ou remetente antes de qualquer alteração."
+      }
+    },
+    {
+      "id": "stage-3-execute",
+      "title": {
+        "en": "Stage 3 — Safe execution",
+        "pt-BR": "Etapa 3 — Execução segura"
+      },
+      "description": {
+        "en": "Unsubscribe using List-Unsubscribe or verified links only; skip suspicious URLs. Create Gmail/Outlook rules to auto-archive future noise. Move approved messages to Trash in batches with rate limits—never empty Trash or hard-delete.",
+        "pt-BR": "Descadastra usando List-Unsubscribe ou links verificados apenas; ignora URLs suspeitas. Cria regras no Gmail/Outlook para arquivar ruído futuro. Move mensagens aprovadas para a Lixeira em lotes com limite de taxa—nunca esvazia a Lixeira nem apaga de forma irreversível."
+      }
+    },
+    {
+      "id": "stage-4-report",
+      "title": {
+        "en": "Stage 4 — Final summary report",
+        "pt-BR": "Etapa 4 — Relatório final"
+      },
+      "description": {
+        "en": "Deliver a structured report: unsubscribed senders, filters created, messages moved to Trash, protected/skipped items, failures, and suggested manual follow-ups.",
+        "pt-BR": "Entrega um relatório estruturado: remetentes descadastrados, filtros criados, mensagens movidas para a Lixeira, itens protegidos/ignorados, falhas e follow-ups manuais sugeridos."
+      }
+    }
+  ],
+  "guardrails": [
+    {
+      "text": {
+        "en": "Never permanently delete mail—only move to Trash (recoverable).",
+        "pt-BR": "Nunca apague e-mail de forma permanente—apenas mova para a Lixeira (recuperável)."
+      }
+    },
+    {
+      "text": {
+        "en": "Never touch financial, government, legal, medical, travel, receipts, 2FA/security, or VIP human threads.",
+        "pt-BR": "Nunca altere e-mails financeiros, governamentais, jurídicos, médicos, viagens, recibos, 2FA/segurança ou conversas humanas VIP."
+      }
+    },
+    {
+      "text": {
+        "en": "Require explicit approval per group before unsubscribe, filter, or trash actions.",
+        "pt-BR": "Exija aprovação explícita por grupo antes de descadastrar, filtrar ou enviar à Lixeira."
+      }
+    },
+    {
+      "text": {
+        "en": "Avoid phishing: prefer RFC List-Unsubscribe headers; refuse unverified unsubscribe links.",
+        "pt-BR": "Evite phishing: prefira cabeçalhos List-Unsubscribe; recuse links de descadastro não verificados."
+      }
+    }
+  ],
+  "examples": [
+    {
+      "prompt": {
+        "en": "Run the email cleanup skill on my Gmail. Stage 1 only: group promos and newsletters from the last 90 days and show me what would be protected vs. candidates.",
+        "pt-BR": "Execute a skill de limpeza de e-mail no meu Gmail. Só a Etapa 1: agrupe promoções e newsletters dos últimos 90 dias e mostre o que ficaria protegido vs. candidatos."
+      }
+    },
+    {
+      "prompt": {
+        "en": "I approve unsubscribing the 'Retail promos' group only. Use safe unsubscribe links, add a filter to skip inbox, and move matching threads to Trash—no permanent delete.",
+        "pt-BR": "Aprovo descadastrar só o grupo 'Promoções de varejo'. Use links seguros, crie um filtro para pular a caixa de entrada e mova as conversas para a Lixeira—sem apagar permanentemente."
+      }
+    }
+  ]
+}

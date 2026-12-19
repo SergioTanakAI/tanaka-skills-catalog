@@ -1,0 +1,33 @@
+{
+  "name": "tanaka-skills-catalog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Open-source catalog of Cursor agent skills with a bilingual GitHub Pages portal",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "validate": "tsx scripts/validate.ts",
+    "sync-readme": "tsx scripts/sync-readme.ts",
+    "generate-catalog": "tsx scripts/generate-catalog.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p portal/tsconfig.json",
+    "build": "npm run generate-catalog && vite build --config portal/vite.config.ts",
+    "preview": "vite preview --config portal/vite.config.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "gray-matter": "^4.0.3",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "@vitejs/plugin-react": "^4.3.4",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
